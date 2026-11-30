@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Land Roaster</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d1626;color:#eef2f6;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{color:#e0a24e}</style>
+</head>
+<body>
+<p id="m">Opening&hellip;</p>
+<script>
+(async function(){
+  var m=document.getElementById("m");
+  try{
+    var k=location.hash.slice(1); if(!k) throw 0;
+    var raw=Uint8Array.from(atob(k.replace(/-/g,"+").replace(/_/g,"/")),function(c){return c.charCodeAt(0)});
+    var res=await fetch("page.bin"); if(!res.ok) throw 0;
+    var buf=new Uint8Array(await res.arrayBuffer());
+    var key=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
+    var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},key,buf.slice(12));
+    var html=new TextDecoder().decode(pt);
+    document.open(); document.write(html); document.close();
+  }catch(e){
+    m.innerHTML='This page is private. Please open it with the link from your email, or see <a href="/">landroaster.co.nz</a>.';
+  }
+})();
+</script>
+</body>
+</html>

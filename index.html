@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Land Roaster | The coffee truck that goes anywhere</title>
+<meta name="description" content="Land Roaster is a 4WD espresso bar based in Auckland. We bring barista coffee and your brand to places a coffee van can't reach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bar">
+  <a href="mailto:duncan@prompt6.com">duncan@prompt6.com</a>
+  <a href="tel:+642102313294">021 0231 3294</a>
+</div>
+
+<header class="top">
+  <a class="mark" href="#top">Land<span>Roaster</span></a>
+  <nav>
+    <a href="#work">Our work</a>
+    <a class="btn" href="#contact">Let's go</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <img src="img/hero.jpg" alt="The Land Roaster 4WD serving coffee to surfers in a gravel car park above a surf beach">
+  <div class="hero-text">
+    <h1>The coffee truck that <em>goes anywhere</em></h1>
+    <a class="btn" href="#contact">Get in touch</a>
+  </div>
+</section>
+
+<section class="pitch">
+  <h2>Great coffee, a long way from the cafe</h2>
+  <div class="panels">
+    <details open>
+      <summary>What we do</summary>
+      <p>We turn up in a 4WD with an espresso bar in the back and make coffee for your crowd. You shout, they drink free.</p>
+    </details>
+    <details>
+      <summary>Where we go</summary>
+      <p>Beach car parks, trail heads, building sites, paddocks. If a 4WD can get there, so can we. We're Auckland based and happy to travel.</p>
+    </details>
+    <details>
+      <summary>Your brand on the truck</summary>
+      <p>Your name goes on the doors, the screen and the cups. It comes off again at the end of the day.</p>
+    </details>
+    <details>
+      <summary>What it costs</summary>
+      <p>Every event is different, so we quote each one. Tell us where, when and how many people.</p>
+    </details>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <figure><img src="img/trail-run.jpg" alt="The truck at a trail run finish line on a ridge" loading="lazy"><figcaption>Trail runs</figcaption></figure>
+  <figure><img src="img/mountain-bike.jpg" alt="The truck with mountain bikers on a bush road" loading="lazy"><figcaption>Mountain biking</figcaption></figure>
+  <figure><img src="img/building-site.jpg" alt="The truck with builders on a building site" loading="lazy"><figcaption>Site smoko</figcaption></figure>
+  <figure><img src="img/farm.jpg" alt="The truck on a hilltop farm track" loading="lazy"><figcaption>Farm days</figcaption></figure>
+</section>
+
+<section class="band">
+  <img src="img/bar.jpg" alt="The espresso bar in the back of the truck on a hilltop at sunrise" loading="lazy">
+  <p><span>No power. No tap. No road.</span><strong>No problem.</strong></p>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Let's go</h2>
+  <p>Tell us about your event and we'll come back with a quote.</p>
+  <form id="enquiry" action="mailto:duncan@prompt6.com" method="post" enctype="text/plain">
+    <input name="name" placeholder="Name" autocomplete="name" required>
+    <input name="email" type="email" placeholder="Email" autocomplete="email" required>
+    <textarea name="message" placeholder="Where, when and roughly how many people" required></textarea>
+    <button class="btn" type="submit">Send</button>
+    <p class="note" id="sent" hidden>Your email app should have opened with the enquiry ready to send. If it didn't, call 021 0231 3294 or email duncan@prompt6.com.</p>
+  </form>
+  <p class="direct">Or call <a href="tel:+642102313294">021 0231 3294</a></p>
+</section>
+
+<footer>
+  <span class="mark">Land<span>Roaster</span></span>
+  <span>Auckland, New Zealand</span>
+</footer>
+
+<script>
+document.getElementById('enquiry').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target;
+  var body = f.message.value + '\n\n' + f.name.value + '\n' + f.email.value;
+  location.href = 'mailto:duncan@prompt6.com?subject=' + encodeURIComponent('Land Roaster enquiry from ' + f.name.value) + '&body=' + encodeURIComponent(body);
+  document.getElementById('sent').hidden = false;
+});
+</script>
+
+</body>
+</html>
